@@ -28,14 +28,18 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+/* Teléfono: el hover solo con mouse (si no, queda pegado después de tocar),
+   toque sin la espera del doble toque y los botones no se seleccionan al mantener. */
+a, button, summary { touch-action: manipulation; }
+button, .btn, .chip, .seg__btn { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 body {
   margin: 0; background: var(--bg); color: var(--text);
   font-family: var(--body); font-size: 16px; line-height: 1.5;
   -webkit-font-smoothing: antialiased; overflow-x: clip;
 }
 a { color: var(--text); }
-a:hover { color: var(--pink-soft); }
+@media (hover: hover) and (pointer: fine) { a:hover { color: var(--pink-soft); } }
 :focus-visible { outline: 2px solid var(--pink-soft); outline-offset: 3px; border-radius: 8px; }
 img { max-width: 100%; }
 h1, h2, h3, p { margin: 0; }
@@ -73,13 +77,13 @@ html[data-view='est'] [data-aud='inst'] { display: none !important; }
 .btn--icon { padding-right: 10px; }
 .btn__dot { width: 34px; height: 34px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; }
 .btn--pink { background: var(--pink); color: var(--text); }
-.btn--pink:hover { background: var(--pink-press); color: var(--text); }
+@media (hover: hover) and (pointer: fine) { .btn--pink:hover { background: var(--pink-press); color: var(--text); } }
 .btn--pink .btn__dot { background: var(--pink-press); }
 .btn--light { background: var(--text); color: var(--bg); }
-.btn--light:hover { background: var(--text-2); color: var(--bg); }
+@media (hover: hover) and (pointer: fine) { .btn--light:hover { background: var(--text-2); color: var(--bg); } }
 .btn--light .btn__dot { background: var(--text-2); }
 .btn--line { border: 1px solid #6a6970; background: transparent; color: var(--text); }
-.btn--line:hover { border-color: var(--text-2); color: var(--text); }
+@media (hover: hover) and (pointer: fine) { .btn--line:hover { border-color: var(--text-2); color: var(--text); } }
 .btn--dark { background: var(--bg); color: var(--text); }
 .btn--line-dark { background: transparent; color: var(--text); border: 1px solid rgba(40, 40, 41, 0.45); }
 
@@ -89,7 +93,7 @@ html[data-view='est'] [data-aud='inst'] { display: none !important; }
 .brand__name { font-family: var(--display); font-weight: 700; font-size: 22px; letter-spacing: -0.02em; }
 .top__nav { flex: 1 1 auto; display: flex; justify-content: flex-end; column-gap: 28px; }
 .top__nav a { height: 44px; display: flex; align-items: center; color: var(--text-2); text-decoration: none; font-size: 15px; font-weight: 500; }
-.top__nav a:hover { color: var(--text); }
+@media (hover: hover) and (pointer: fine) { .top__nav a:hover { color: var(--text); } }
 .top .btn { height: 44px; font-size: 15px; padding-left: 20px; padding-right: 8px; flex-shrink: 0; }
 .top .btn__dot { width: 30px; height: 30px; }
 @media (max-width: 760px) {
@@ -292,9 +296,10 @@ html[data-view='est'] [data-aud='inst'] { display: none !important; }
 .news__text { flex: 1 1 400px; min-width: 0; }
 .news .lead { margin-top: 24px; max-width: 500px; }
 .chips { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 10px; }
-.chip { height: 44px; display: inline-flex; align-items: center; gap: 8px; padding: 0 18px; border-radius: 999px; background: var(--surface); color: var(--text); text-decoration: none; font-weight: 600; font-size: 15px; }
+.chip { height: 44px; display: inline-flex; align-items: center; gap: 8px; padding: 0 18px; border-radius: 999px; background: var(--surface); color: var(--text); text-decoration: none; font-weight: 600; font-size: 15px; transition: transform 120ms ease, background-color 150ms ease; }
+.chip:active { transform: scale(0.97); }
 .chip svg { color: var(--text-2); }
-.chip:hover { background: var(--surface-2); color: var(--text); }
+@media (hover: hover) and (pointer: fine) { .chip:hover { background: var(--surface-2); color: var(--text); } }
 .releases { flex: 1 1 420px; min-width: 0; padding: 0; border-radius: 28px; }
 .releases__head { padding: 24px 24px 20px; display: flex; align-items: center; gap: 14px; border-bottom: 1px solid var(--line); }
 .releases__logo { width: 52px; height: 52px; border-radius: 16px; background: var(--bg); display: inline-flex; align-items: center; justify-content: center; }
@@ -331,13 +336,13 @@ html[data-view='est'] [data-aud='inst'] { display: none !important; }
 .foot__nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
 .foot__nav a { font-size: 15px; color: var(--text-2); text-decoration: none; padding: 10px 0; }
 .foot__link { font: inherit; font-size: 15px; color: var(--text-2); background: none; border: 0; padding: 10px 0; cursor: pointer; }
-.foot__link:hover { color: var(--pink-soft); }
+@media (hover: hover) and (pointer: fine) { .foot__link:hover { color: var(--pink-soft); } }
 
 /* Primera visita: ¿quién eres? */
 .ask {
   width: min(440px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: 32px 24px 16px;
   border: 1px solid var(--line); border-radius: 32px; background: var(--bg); color: var(--text);
-  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.55); text-align: center; overflow: auto;
+  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.55); text-align: center; overflow: auto; overscroll-behavior: contain;
 }
 .ask:focus { outline: none; }
 .ask::backdrop { background: rgba(20, 20, 21, 0.62); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
@@ -357,15 +362,15 @@ html[data-view='est'] [data-aud='inst'] { display: none !important; }
   border: 0; border-radius: 999px; background: var(--surface); color: var(--text); font: inherit; text-align: left; cursor: pointer;
   transition: background-color 150ms ease, transform 150ms ease;
 }
-.ask__opt:hover { background: var(--surface-2); }
+@media (hover: hover) and (pointer: fine) { .ask__opt:hover { background: var(--surface-2); } }
 .ask__opt:active { transform: scale(0.98); }
 .ask__icon { flex-shrink: 0; width: 52px; height: 52px; border-radius: 999px; background: rgba(239, 34, 116, 0.18); color: var(--pink-soft); display: inline-flex; align-items: center; justify-content: center; }
-.ask__opt:hover .ask__icon { background: var(--pink); color: var(--text); }
+@media (hover: hover) and (pointer: fine) { .ask__opt:hover .ask__icon { background: var(--pink); color: var(--text); } }
 .ask__label { display: flex; flex-direction: column; min-width: 0; }
 .ask__name { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
 .ask__sub { font-size: 14px; color: var(--muted); }
 .ask__skip { margin-top: 8px; padding: 12px 20px; border: 0; border-radius: 999px; background: none; color: var(--muted); font: inherit; font-size: 15px; cursor: pointer; }
-.ask__skip:hover { color: var(--text); }
+@media (hover: hover) and (pointer: fine) { .ask__skip:hover { color: var(--text); } }
 html.asking { overflow: hidden; }
 
 /* ---------- Chicha ---------- */
